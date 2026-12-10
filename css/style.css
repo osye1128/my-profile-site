@@ -1,0 +1,937 @@
+/*
+ * Tailwind 유틸리티로 표현하기 어려운 스타일만 모아 둔 파일입니다.
+ * (Tailwind CDN은 외부 CSS의 @apply를 처리하지 않으므로 일반 CSS로 작성)
+ *
+ * 색상 기준
+ *   하늘색 그라데이션  #2f80ed → #5ea5f4 → #a9d1fb → #ffffff
+ *   포인트 블루        #2563eb (Tailwind blue-600)
+ *   잉크(버튼)         #0b0b0f
+ *   본문 텍스트        #0f172a (slate-900) / 보조 #64748b (slate-500)
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 고정 헤더에 섹션 제목이 가려지지 않도록 */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
+
+/* ================= 공통 그림자 ================= */
+:root {
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -18px rgba(37, 99, 235, 0.28);
+  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.05), 0 30px 60px -22px rgba(37, 99, 235, 0.4);
+  --shadow-float: 0 2px 6px rgba(15, 23, 42, 0.06), 0 36px 70px -28px rgba(15, 50, 120, 0.5);
+}
+
+/* ================= 헤더 ================= */
+#site-header {
+  border-bottom: 1px solid transparent;
+}
+
+#site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(226, 232, 240, 0.8);
+}
+
+.dark #site-header.is-scrolled {
+  background: rgba(2, 6, 23, 0.75);
+  border-bottom-color: rgba(30, 41, 59, 0.8);
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 9999px;
+  background: #0b0b0f;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.dark .logo-mark {
+  background: #fff;
+  color: #0b0b0f;
+}
+
+/* 가운데 pill 네비게이션 */
+.nav-pill {
+  gap: 0.25rem;
+  padding: 0.3125rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px -12px rgba(30, 64, 175, 0.35);
+}
+
+.dark .nav-pill {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.5rem 1.125rem;
+  border-radius: 9999px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #475569;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #0f172a;
+}
+
+/* 태블릿 폭에서는 메뉴가 헤더에 들어가도록 간격을 줄인다 */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-pill .nav-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+}
+
+.nav-link.active {
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+}
+
+.dark .nav-link {
+  color: #cbd5e1;
+}
+
+.dark .nav-link:hover,
+.dark .nav-link.active {
+  color: #fff;
+}
+
+.dark .nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+/* 원형 아이콘 버튼 (다크모드, 햄버거) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  box-shadow: 0 4px 14px -6px rgba(30, 64, 175, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.dark .icon-btn {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.dark .icon-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+/* 모바일 메뉴 */
+.mobile-panel {
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #eef2f7;
+  box-shadow: var(--shadow-lift);
+}
+
+.dark .mobile-panel {
+  background: rgba(15, 23, 42, 0.96);
+  border-color: #1e293b;
+}
+
+#mobile-menu .nav-link {
+  padding: 0.75rem 1rem;
+  border-radius: 0.875rem;
+}
+
+#mobile-menu .nav-link.active {
+  background: #f1f5f9;
+  box-shadow: none;
+}
+
+.dark #mobile-menu .nav-link.active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ================= 버튼 ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.btn-dark {
+  background: #0b0b0f;
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(11, 11, 15, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-dark:hover {
+  background: #1e293b;
+  box-shadow: 0 14px 30px -10px rgba(11, 11, 15, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-light {
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.25);
+}
+
+.btn-light:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.3);
+}
+
+.dark .btn-dark {
+  background: #fff;
+  color: #0b0b0f;
+}
+
+.dark .btn-dark:hover {
+  background: #e2e8f0;
+}
+
+.dark .btn-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.dark .btn-light:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ================= Hero ================= */
+.hero {
+  background: linear-gradient(180deg, #2f80ed 0px, #4b98f2 420px, #a9d1fb 720px, #ffffff 980px);
+}
+
+.dark .hero {
+  background: linear-gradient(180deg, #0a2350 0px, #0c2a5c 420px, #0b1730 720px, #020617 980px);
+}
+
+/* 점 패턴 (지구본 느낌의 은은한 텍스처) */
+.hero-dots {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 760px;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.1px, transparent 1.6px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 45% at 50% 35%, #000 15%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 45% at 50% 35%, #000 15%, transparent 75%);
+}
+
+.dark .hero-dots {
+  background-image: radial-gradient(rgba(148, 197, 255, 0.25) 1.1px, transparent 1.6px);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 1rem 0.375rem 0.5rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #0f172a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px -8px rgba(30, 64, 175, 0.4);
+}
+
+.dark .hero-badge {
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f0;
+}
+
+.badge-dots {
+  display: inline-flex;
+}
+
+.badge-dots i {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+}
+
+.badge-dots i + i {
+  margin-left: -0.45rem;
+}
+
+.badge-dots i:nth-child(1) { background: #0b0b0f; }
+.badge-dots i:nth-child(2) { background: #2563eb; }
+.badge-dots i:nth-child(3) { background: #7dd3fc; }
+
+.hero-title {
+  text-shadow: 0 2px 24px rgba(30, 64, 175, 0.25);
+}
+
+.hero-desc {
+  text-shadow: 0 1px 16px rgba(30, 64, 175, 0.45);
+}
+
+/* 제목 안의 아이콘 칩 */
+.title-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.92em;
+  height: 0.92em;
+  margin: 0 0.06em;
+  vertical-align: -0.1em;
+  border-radius: 0.26em;
+  background: #0b0b0f;
+  color: #fff;
+  box-shadow: 0 10px 24px -8px rgba(11, 11, 15, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.title-chip svg {
+  width: 55%;
+  height: 55%;
+}
+
+/* 쇼케이스 카드 */
+.float-card {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-float);
+}
+
+.float-card-main {
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 44px 80px -30px rgba(15, 50, 120, 0.6);
+}
+
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.float-card > .mock-bar {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.float-card-main > .mock-bar {
+  border-bottom: 0;
+  padding: 0.25rem 0.5rem 0.625rem;
+}
+
+.mock-dots {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.3rem;
+}
+
+.mock-dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.mock-dots i:nth-child(1) { background: #ff5f57; }
+.mock-dots i:nth-child(2) { background: #febc2e; }
+.mock-dots i:nth-child(3) { background: #28c840; }
+
+.mock-url {
+  flex: 1;
+  max-width: 14rem;
+  margin: 0 auto;
+  padding: 0.15rem 0.75rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  text-align: center;
+}
+
+.mock-screen {
+  padding: 1rem 1.25rem 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #3b8cf0 0%, #9fccfa 100%);
+}
+
+.code-mock {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.75;
+  color: #334155;
+  white-space: pre;
+}
+
+.c-anno { color: #2563eb; }
+.c-key { color: #db2777; }
+.c-str { color: #059669; }
+
+.live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  color: #059669;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.live-chip i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: #22c55e;
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+  50% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0); }
+}
+
+.pipe-step {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.pipe-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* 기술 로고 스트립 */
+.tech-strip li {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #94a3b8;
+  transition: color 0.2s ease;
+}
+
+.tech-strip li:hover {
+  color: #475569;
+}
+
+.dark .tech-strip li {
+  color: #475569;
+}
+
+.dark .tech-strip li:hover {
+  color: #94a3b8;
+}
+
+@media (min-width: 640px) {
+  .tech-strip li {
+    font-size: 1.75rem;
+  }
+}
+
+/* ================= About ================= */
+/* 위에서 아래로 흐려지는 큰 문장 */
+.statement {
+  background: linear-gradient(180deg, #0f172a 0%, #0f172a 40%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .statement {
+  background-image: linear-gradient(180deg, #f8fafc 0%, #f8fafc 40%, #334155 100%);
+}
+
+.step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.dark .step-icon {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+}
+
+/* ================= 카드 공통 ================= */
+.card {
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.dark .card {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+.dark .card:hover {
+  border-color: #334155;
+  box-shadow: 0 30px 60px -24px rgba(37, 99, 235, 0.35);
+}
+
+.chip {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.dark .chip {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+/* ================= Skills ================= */
+.skills-section {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+}
+
+.dark .skills-section {
+  background: transparent;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 12rem;
+  padding: 1.5rem;
+}
+
+.card.skill-featured,
+.dark .card.skill-featured {
+  background: linear-gradient(160deg, #2f80ed 0%, #5ea5f4 55%, #a9d1fb 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 30px 60px -24px rgba(37, 99, 235, 0.6);
+}
+
+.dark .card.skill-featured {
+  background: linear-gradient(160deg, #1d4ed8 0%, #2f80ed 60%, #5ea5f4 100%);
+}
+
+.chip.chip-glass,
+.dark .chip.chip-glass {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.skill-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 8rem;
+}
+
+.skill-bars i {
+  width: 3px;
+  border-radius: 3px 3px 0 0;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* ================= Projects ================= */
+.projects-section {
+  background: linear-gradient(180deg, #2f80ed 0%, #5ea5f4 35%, #b6d8fb 72%, #ffffff 100%);
+}
+
+.dark .projects-section {
+  background: linear-gradient(180deg, #0a2350 0%, #0b1d3d 55%, #020617 100%);
+}
+
+.project-card {
+  padding: 0.75rem;
+  border-radius: 1.75rem;
+}
+
+.project-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 11rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #eaf3fe 0%, #d3e6fd 100%);
+}
+
+.dark .project-thumb {
+  background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+}
+
+.chip-dark {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  background: #0b0b0f;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.thumb-window {
+  width: 72%;
+  padding: 0.625rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow: 0 18px 36px -16px rgba(30, 64, 175, 0.4);
+  transform: translateY(12px);
+  transition: transform 0.4s ease;
+}
+
+.card:hover .thumb-window {
+  transform: translateY(4px) scale(1.03);
+}
+
+/* ---------- 프로젝트 카드 호버 효과 ----------
+ * 카드가 더 높이 뜨고, 테두리가 파랗게 빛나며,
+ * 썸네일에 빛이 한 번 지나가고, 제목 색과 화살표가 움직인다.
+ * (키보드로 카드 안 링크에 포커스해도 같은 효과) */
+.project-card {
+  position: relative;
+}
+
+.project-card h3 {
+  transition: color 0.25s ease;
+}
+
+.project-thumb {
+  transition: background 0.4s ease;
+}
+
+.project-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+.link-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: #bfdbfe;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.55), 0 44px 80px -28px rgba(15, 50, 120, 0.55);
+}
+
+.js .reveal.project-card.is-visible:hover,
+.js .reveal.project-card.is-visible:focus-within,
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-10px);
+}
+
+.project-card:hover h3,
+.project-card:focus-within h3 {
+  color: #2563eb;
+}
+
+.project-card:hover .project-thumb,
+.project-card:focus-within .project-thumb {
+  background: linear-gradient(135deg, #dcecfe 0%, #bcd9fc 100%);
+}
+
+.project-card:hover .project-thumb::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+.project-card:hover .link-arrow,
+.project-card:focus-within .link-arrow {
+  transform: translateX(4px);
+}
+
+.dark .project-card:hover,
+.dark .project-card:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15), 0 44px 80px -28px rgba(0, 0, 0, 0.7);
+}
+
+.dark .project-card:hover h3,
+.dark .project-card:focus-within h3 {
+  color: #60a5fa;
+}
+
+.dark .project-card:hover .project-thumb,
+.dark .project-card:focus-within .project-thumb {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+}
+
+.dark .project-thumb::after {
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+}
+
+.api-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  color: #334155;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+}
+
+.api-row b {
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.api-row em {
+  margin-left: auto;
+  color: #16a34a;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.api-get { background: #dbeafe; color: #1d4ed8; }
+.api-post { background: #dcfce7; color: #15803d; }
+
+.tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.dark .tag {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.project-link {
+  color: #0f172a;
+  transition: color 0.2s ease;
+}
+
+.project-link:hover {
+  color: #2563eb;
+}
+
+.dark .project-link {
+  color: #f1f5f9;
+}
+
+.dark .project-link:hover {
+  color: #60a5fa;
+}
+
+/* ================= Contact ================= */
+.contact-card {
+  border-radius: 2rem;
+  border: 1px solid #eef2f7;
+  background: radial-gradient(ellipse 80% 75% at 50% 0%, #cfe4fd 0%, #eaf3fe 45%, #ffffff 85%);
+  box-shadow: 0 30px 70px -40px rgba(37, 99, 235, 0.4);
+}
+
+.dark .contact-card {
+  border-color: #1e293b;
+  background: radial-gradient(ellipse 80% 75% at 50% 0%, #12305f 0%, #0b1a36 50%, #0f172a 90%);
+}
+
+.contact-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(59, 130, 246, 0.28) 1.1px, transparent 1.6px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 10%, transparent 75%);
+}
+
+/* ================= Footer ================= */
+.footer-link {
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #0f172a;
+}
+
+.dark .footer-link:hover {
+  color: #fff;
+}
+
+/* ================= 스크롤 등장 애니메이션 ================= */
+/* JS가 켜져 있을 때만 숨김 처리 (JS가 꺼지면 내용이 그대로 보임) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 카드는 등장 효과와 hover 효과를 함께 쓰므로 transition을 합쳐 둔다 */
+.js .reveal.card {
+  transition: opacity 0.7s ease, transform 0.4s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.js .reveal.card.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+/* ================= 토스트 ================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #0b0b0f;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(11, 11, 15, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.dark .toast {
+  background: #fff;
+  color: #0b0b0f;
+}
+
+/* ================= 움직임 줄이기 설정 존중 ================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal,
+  .card,
+  .btn,
+  .thumb-window {
+    transition: none;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card:hover,
+  .js .reveal.card.is-visible:hover,
+  .js .reveal.project-card.is-visible:hover,
+  .js .reveal.project-card.is-visible:focus-within,
+  .project-card:focus-within,
+  .btn:hover,
+  .card:hover .thumb-window,
+  .project-card:hover .link-arrow {
+    transform: none;
+  }
+
+  .project-thumb::after {
+    display: none;
+  }
+
+  .live-chip i {
+    animation: none;
+  }
+}

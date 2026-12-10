@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김지현 | 웹개발자</title>
+  <meta name="description" content="기획부터 배포까지 가능한 웹개발자 김지현의 프로필입니다." />
+
+  <!-- 다크모드: 화면 깜빡임을 막기 위해 렌더링 전에 먼저 적용 -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) root.classList.add('dark');
+    })();
+  </script>
+
+  <!-- 폰트: Pretendard(본문) + Playfair Display Italic(강조) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-white text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+
+  <!-- ============ 헤더 / 네비게이션 ============ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-6" aria-label="주요 메뉴">
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="logo-mark">JH</span>
+        <span class="text-2xl font-extrabold tracking-tight">김지현</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <!-- 데스크톱 메뉴 (오른쪽 pill) -->
+        <ul class="nav-pill mr-2 hidden md:flex">
+          <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+
+        <!-- 다크모드 버튼 -->
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="다크모드 전환">
+          <svg class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+
+        <a href="#contact" class="btn btn-dark btn-sm hidden lg:inline-flex">Contact Me</a>
+
+        <!-- 모바일 햄버거 버튼 -->
+        <button id="menu-toggle" type="button" class="icon-btn md:hidden" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-open h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 모바일 메뉴 -->
+    <div id="mobile-menu" class="hidden px-4 pb-4 md:hidden">
+      <ul class="mobile-panel flex flex-col p-2">
+        <li><a href="#home" class="nav-link block" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link block" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link block" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link block" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link block" data-section="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section id="home" class="hero relative overflow-hidden pb-16 pt-36 sm:pt-40">
+      <div class="hero-dots" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-6 text-center">
+        <p class="reveal hero-badge">
+          <span class="badge-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          기획 · 설계 · 개발 · 배포까지 한 번에
+        </p>
+
+        <h1 class="reveal hero-title mt-7 text-[2.5rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <span class="block">
+            웹개발자
+            <span class="title-chip" aria-hidden="true">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+            </span>
+            김지현입니다
+          </span>
+          <span class="mt-1 block font-serif font-normal italic">From Planning to Deployment</span>
+        </h1>
+
+        <p class="reveal hero-desc mx-auto mt-6 max-w-xl text-lg font-medium text-white sm:text-xl">
+          기획부터 배포까지 가능한 개발자입니다.
+        </p>
+
+        <div class="reveal mt-9 flex flex-wrap justify-center gap-3">
+          <a href="#projects" class="btn btn-dark">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-light">연락하기</a>
+        </div>
+
+        <!-- 쇼케이스 카드 3장 -->
+        <div class="mt-16 grid items-start gap-6 md:grid-cols-[1fr_1.35fr_1fr]">
+          <!-- 왼쪽: 백엔드 코드 -->
+          <div class="reveal float-card hidden text-left md:mt-14 md:block">
+            <div class="mock-bar">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="truncate">ProfileController.java</span>
+            </div>
+            <pre class="code-mock"><code><span class="c-anno">@RestController</span>
+<span class="c-key">public class</span> ProfileController {
+
+  <span class="c-anno">@GetMapping</span>(<span class="c-str">"/api/profile"</span>)
+  <span class="c-key">public</span> Profile profile() {
+    <span class="c-key">return</span> service.find();
+  }
+}</code></pre>
+          </div>
+
+          <!-- 가운데: profile web 미리보기 -->
+          <div class="reveal float-card float-card-main p-2.5">
+            <div class="mock-bar">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="mock-url">profile-web.dev</span>
+            </div>
+            <div class="mock-screen">
+              <div class="flex items-center justify-between">
+                <span class="h-2.5 w-10 rounded-full bg-slate-900/80"></span>
+                <span class="h-5 w-28 rounded-full bg-white/80"></span>
+                <span class="h-4 w-10 rounded-full bg-slate-900"></span>
+              </div>
+              <p class="mt-7 text-2xl font-bold text-white">김지현</p>
+              <p class="font-serif text-base italic text-white/90">Web Developer</p>
+              <span class="mt-4 inline-block h-6 w-24 rounded-full bg-slate-900"></span>
+              <div class="mt-7 grid grid-cols-3 gap-2.5">
+                <span class="h-16 rounded-xl bg-white/85 shadow-sm"></span>
+                <span class="h-16 rounded-xl bg-white/85 shadow-sm"></span>
+                <span class="h-16 rounded-xl bg-white/85 shadow-sm"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 배포 파이프라인 -->
+          <div class="reveal float-card hidden p-5 text-left md:mt-14 md:block">
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-semibold text-slate-900">Deploy Pipeline</p>
+              <span class="live-chip"><i></i>Live</span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-sm">
+              <li class="pipe-step"><span class="pipe-check">✓</span>기획<span class="ml-auto text-xs text-slate-400">Done</span></li>
+              <li class="pipe-step"><span class="pipe-check">✓</span>설계<span class="ml-auto text-xs text-slate-400">Done</span></li>
+              <li class="pipe-step"><span class="pipe-check">✓</span>개발<span class="ml-auto text-xs text-slate-400">Done</span></li>
+              <li class="pipe-step"><span class="pipe-check">✓</span>배포<span class="ml-auto text-xs text-slate-400">Done</span></li>
+            </ul>
+            <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <div class="h-full w-full rounded-full bg-gradient-to-r from-sky-400 to-blue-500"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 기술 로고 스트립 -->
+        <ul class="reveal tech-strip mt-20 flex flex-wrap items-center justify-center gap-x-12 gap-y-5 sm:gap-x-16" aria-label="주요 기술">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>React</li>
+          <li>TypeScript</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section id="about" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="reveal text-base font-semibold">About Me</p>
+        <p class="reveal statement mt-5 max-w-4xl text-3xl font-medium leading-[1.35] tracking-tight sm:text-4xl sm:leading-[1.35] lg:text-[2.75rem] lg:leading-[1.35]">
+          기획부터 배포까지 가능한 개발자입니다.
+          요구사항을 정리하고 구조를 설계한 뒤 직접 구현해서,
+          실제 사용자에게 서비스가 닿는 순간까지
+          개발의 전 과정을 책임지고 완성합니다.
+        </p>
+
+        <ol class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="reveal card p-6">
+            <div class="flex items-start justify-between">
+              <span class="step-icon">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.74V17h8v-2.26A7 7 0 0012 2z"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-400">01</span>
+            </div>
+            <h3 class="mt-6 text-lg font-bold">기획</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">문제를 정의하고 요구사항과 화면 흐름을 정리합니다.</p>
+          </li>
+          <li class="reveal card p-6">
+            <div class="flex items-start justify-between">
+              <span class="step-icon">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path stroke-linecap="round" d="M17.5 14v7M14 17.5h7"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-400">02</span>
+            </div>
+            <h3 class="mt-6 text-lg font-bold">설계</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">데이터 모델과 API, 화면 구조를 설계합니다.</p>
+          </li>
+          <li class="reveal card p-6">
+            <div class="flex items-start justify-between">
+              <span class="step-icon">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-400">03</span>
+            </div>
+            <h3 class="mt-6 text-lg font-bold">개발</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">백엔드와 프론트엔드를 모두 구현합니다.</p>
+          </li>
+          <li class="reveal card p-6">
+            <div class="flex items-start justify-between">
+              <span class="step-icon">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3-3a22 22 0 012-4A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/></svg>
+              </span>
+              <span class="text-sm font-medium text-slate-400">04</span>
+            </div>
+            <h3 class="mt-6 text-lg font-bold">배포</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">서비스를 배포하고 운영하며 개선합니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Skills ============ -->
+    <section id="skills" class="skills-section py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal text-center">
+          <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Tech Stack</p>
+          <h2 class="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            백엔드부터 프론트엔드까지<br />
+            <span class="font-serif font-normal italic">Full-Stack Developer</span>
+          </h2>
+          <p class="mx-auto mt-5 max-w-md text-slate-500 dark:text-slate-400">백엔드와 프론트엔드를 아우르는 기술로 개발합니다.</p>
+        </div>
+
+        <!-- 높이가 다른 카드를 계단처럼 배치 -->
+        <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+          <div class="reveal card skill-card lg:min-h-[15rem]">
+            <span class="chip">Backend</span>
+            <p class="mt-auto pt-10 text-3xl font-semibold tracking-tight">Java</p>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">객체지향 설계로 안정적인 서버를 만듭니다.</p>
+          </div>
+
+          <div class="reveal card skill-card skill-featured lg:min-h-[22rem]">
+            <span class="chip chip-glass">Backend · Main</span>
+            <p class="mt-6 text-3xl font-semibold tracking-tight">Spring Boot</p>
+            <p class="mt-2 text-sm text-white/85">REST API와 웹 애플리케이션을 개발합니다.</p>
+            <div class="skill-bars mt-auto pt-8" aria-hidden="true">
+              <i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:60%"></i>
+              <i style="height:52%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:82%"></i>
+              <i style="height:75%"></i><i style="height:90%"></i><i style="height:86%"></i><i style="height:100%"></i>
+            </div>
+          </div>
+
+          <div class="reveal card skill-card lg:min-h-[18rem]">
+            <span class="chip">Frontend</span>
+            <p class="mt-auto pt-10 text-3xl font-semibold tracking-tight">React</p>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">재사용 가능한 컴포넌트로 UI를 구성합니다.</p>
+          </div>
+
+          <div class="reveal card skill-card lg:min-h-[13rem]">
+            <span class="chip">Frontend</span>
+            <p class="mt-auto pt-10 text-3xl font-semibold tracking-tight">TypeScript</p>
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">타입으로 안전하고 읽기 쉬운 코드를 씁니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section id="projects" class="projects-section relative overflow-hidden py-24 sm:py-32">
+      <div class="hero-dots" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-6">
+        <div class="reveal max-w-2xl text-white">
+          <p class="text-sm font-semibold text-white/80">Projects</p>
+          <h2 class="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            Selected<br />
+            <span class="font-serif font-normal italic">Projects</span>
+          </h2>
+          <p class="mt-5 text-lg font-medium text-white/90">직접 기획하고 만든 작업들입니다.</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- 프로젝트 1: profile web -->
+          <article class="reveal card project-card flex flex-col">
+            <div class="project-thumb">
+              <span class="chip-dark">Featured</span>
+              <div class="thumb-window">
+                <div class="flex gap-1"><i class="h-1.5 w-1.5 rounded-full bg-slate-300"></i><i class="h-1.5 w-1.5 rounded-full bg-slate-300"></i><i class="h-1.5 w-1.5 rounded-full bg-slate-300"></i></div>
+                <div class="mt-2 rounded-lg bg-gradient-to-b from-blue-500 to-sky-300 px-3 py-4 text-center">
+                  <span class="mx-auto block h-2 w-16 rounded-full bg-white/90"></span>
+                  <span class="mx-auto mt-1.5 block h-1.5 w-10 rounded-full bg-white/70"></span>
+                  <span class="mx-auto mt-2.5 block h-2.5 w-8 rounded-full bg-slate-900"></span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col px-3 pb-3 pt-5">
+              <h3 class="text-xl font-bold">profile web</h3>
+              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                지금 보고 계신 개인 프로필 웹사이트입니다. 반응형 레이아웃과 다크모드를 지원합니다.
+              </p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                <li class="tag">HTML</li>
+                <li class="tag">Tailwind CSS</li>
+                <li class="tag">JavaScript</li>
+              </ul>
+              <div class="mt-auto flex items-center gap-5 pt-6 text-sm font-semibold">
+                <a href="#" class="project-link">자세히 보기 <span class="link-arrow" aria-hidden="true">→</span></a>
+                <a href="#" class="project-link">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 프로젝트 2: 예시 카드입니다. 실제 프로젝트 정보로 바꾸고 "예시" 칩을 지우세요. -->
+          <article class="reveal card project-card flex flex-col">
+            <div class="project-thumb">
+              <span class="chip-dark">예시</span>
+              <div class="thumb-window space-y-1.5">
+                <div class="api-row"><b class="api-get">GET</b>/api/users<em>200</em></div>
+                <div class="api-row"><b class="api-post">POST</b>/api/posts<em>201</em></div>
+                <div class="api-row"><b class="api-get">GET</b>/api/posts/1<em>200</em></div>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col px-3 pb-3 pt-5">
+              <h3 class="text-xl font-bold">Spring Boot REST API 서버</h3>
+              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                회원 인증과 게시판 기능을 제공하는 REST API 서버입니다.
+              </p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                <li class="tag">Java</li>
+                <li class="tag">Spring Boot</li>
+              </ul>
+              <div class="mt-auto flex items-center gap-5 pt-6 text-sm font-semibold">
+                <a href="#" class="project-link">자세히 보기 <span class="link-arrow" aria-hidden="true">→</span></a>
+                <a href="#" class="project-link">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 프로젝트 3: 예시 카드입니다. 실제 프로젝트 정보로 바꾸고 "예시" 칩을 지우세요. -->
+          <article class="reveal card project-card flex flex-col">
+            <div class="project-thumb">
+              <span class="chip-dark">예시</span>
+              <div class="thumb-window">
+                <div class="flex gap-1.5">
+                  <span class="h-6 flex-1 rounded-md bg-slate-100"></span>
+                  <span class="h-6 flex-1 rounded-md bg-slate-100"></span>
+                  <span class="h-6 flex-1 rounded-md bg-blue-100"></span>
+                </div>
+                <div class="mt-2 flex h-14 items-end gap-1.5">
+                  <i class="flex-1 rounded-sm bg-blue-200" style="height:40%"></i>
+                  <i class="flex-1 rounded-sm bg-blue-300" style="height:65%"></i>
+                  <i class="flex-1 rounded-sm bg-blue-200" style="height:50%"></i>
+                  <i class="flex-1 rounded-sm bg-blue-400" style="height:85%"></i>
+                  <i class="flex-1 rounded-sm bg-blue-300" style="height:70%"></i>
+                  <i class="flex-1 rounded-sm bg-blue-500" style="height:100%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-1 flex-col px-3 pb-3 pt-5">
+              <h3 class="text-xl font-bold">React 대시보드</h3>
+              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                데이터를 한눈에 볼 수 있는 관리자용 대시보드입니다.
+              </p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                <li class="tag">React</li>
+                <li class="tag">TypeScript</li>
+              </ul>
+              <div class="mt-auto flex items-center gap-5 pt-6 text-sm font-semibold">
+                <a href="#" class="project-link">자세히 보기 <span class="link-arrow" aria-hidden="true">→</span></a>
+                <a href="#" class="project-link">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section id="contact" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal contact-card relative overflow-hidden px-6 py-20 text-center sm:px-12">
+          <div class="contact-dots" aria-hidden="true"></div>
+          <div class="relative">
+            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Contact</p>
+            <h2 class="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Let's Build<br />
+              <span class="font-serif font-normal italic">Something Great</span>
+            </h2>
+            <p class="mx-auto mt-5 max-w-md text-slate-600 dark:text-slate-400">
+              함께 일하고 싶으신가요? 프로젝트 제안이나 궁금한 점이 있으면 편하게 연락해 주세요.
+            </p>
+
+            <p class="mt-8 text-2xl font-semibold tracking-tight sm:text-3xl">profile@gmail.com</p>
+
+            <div class="mt-10 flex flex-wrap justify-center gap-5 sm:gap-6">
+              <a href="mailto:profile@gmail.com" class="btn btn-dark">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg>
+                메일 보내기
+              </a>
+              <button id="copy-email" type="button" data-email="profile@gmail.com" class="btn btn-light">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path stroke-linecap="round" d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                이메일 복사
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="mt-8 border-t border-slate-100 py-16 sm:py-20 dark:border-slate-800">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 md:flex-row md:justify-between md:gap-8">
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="logo-mark">JH</span>
+        <span class="text-lg font-extrabold tracking-tight">김지현</span>
+      </a>
+      <ul class="flex flex-wrap justify-center gap-x-9 gap-y-3 text-sm font-medium text-slate-500 dark:text-slate-400">
+        <li><a href="#home" class="footer-link">Home</a></li>
+        <li><a href="#about" class="footer-link">About</a></li>
+        <li><a href="#skills" class="footer-link">Skills</a></li>
+        <li><a href="#projects" class="footer-link">Projects</a></li>
+        <li><a href="#contact" class="footer-link">Contact</a></li>
+      </ul>
+      <p class="text-sm text-slate-400">© <span id="year">2026</span> 김지현</p>
+    </div>
+  </footer>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
